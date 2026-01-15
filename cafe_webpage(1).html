@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffeine - Coffee Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #1a1410;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin: 2rem 3%;
+            border-radius: 10px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            font-family: 'Georgia', serif;
+        }
+
+        .best-selling {
+            background-color: #d4b896;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .best-selling h2 {
+            font-size: 4rem;
+            color: #1a1410;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .best-selling-description {
+            font-size: 1.1rem;
+            color: #5d4a3a;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .filter-tab {
+            font-size: 1.5rem;
+            color: #5d4a3a;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .filter-tab.active {
+            color: #1a1410;
+            font-weight: bold;
+        }
+
+        .filter-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #1a1410;
+        }
+
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .coffee-card {
+            background-color: #c9a882;
+            border: 3px solid #1a1410;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .coffee-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .coffee-image-container {
+            background-color: #1a1410;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 350px;
+        }
+
+        .coffee-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .coffee-info {
+            padding: 2rem;
+            background-color: #d4b896;
+            border-top: 3px solid #1a1410;
+        }
+
+        .coffee-name {
+            font-size: 2.5rem;
+            color: #1a1410;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #d4b896;
+            color: #1a1410;
+            border: 2px solid #1a1410;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .order-btn:hover {
+            background-color: #1a1410;
+            color: #d4b896;
+        }
+
+        .navigation-arrows {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .arrow-btn {
+            width: 60px;
+            height: 60px;
+            background-color: #c9a882;
+            border: 2px solid #1a1410;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .arrow-btn:hover {
+            background-color: #1a1410;
+            color: #d4b896;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #d4c5b9;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .sign-in {
+            color: #d4c5b9;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .search-icon {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #d4c5b9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .search-icon:hover {
+            border-color: #fff;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 3rem 5%;
+            position: relative;
+        }
+
+        .coffee-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 25rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.03);
+            z-index: 0;
+            line-height: 0.8;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: bold;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #d4c5b9;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .btn-primary {
+            padding: 1rem 2.5rem;
+            background-color: #fff;
+            color: #1a1410;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #d4c5b9;
+            transform: translateX(5px);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2.5rem;
+            background-color: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #fff;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .stats {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            color: #a89989;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-image {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .coffee-cup {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cup-svg {
+            width: 400px;
+            height: 400px;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+        }
+
+        .coffee-beans {
+            position: absolute;
+            width: 80px;
+            height: 50px;
+            background: linear-gradient(135deg, #8b6f47, #6d4c2e);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .bean-1 {
+            top: 10%;
+            right: 30%;
+            animation-delay: 0s;
+        }
+
+        .bean-2 {
+            top: 20%;
+            right: 15%;
+            animation-delay: 0.5s;
+            width: 70px;
+            height: 45px;
+        }
+
+        .bean-3 {
+            top: 35%;
+            right: 25%;
+            animation-delay: 1s;
+            width: 60px;
+            height: 40px;
+        }
+
+        .splash {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(139, 111, 71, 0.3), transparent);
+            border-radius: 50%;
+            animation: splash 2s ease-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        @keyframes splash {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+        }
+
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .coffee-cup {
+                width: 400px;
+                height: 400px;
+            }
+
+            .cup-svg {
+                width: 300px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Anaia Cafe</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+        </ul>
+        <div class="nav-right">
+            <a href="#" class="sign-in">Sign In</a>
+            <div class="search-icon">🔍</div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="coffee-bg">COFFEE</div>
+        
+        <div class="hero-content">
+            <h1>Discover The Art Of Perfect Coffee</h1>
+            <p class="hero-description">
+                Experience The Rich And Bold Flavors Of Our Exquisite Coffee Blends, Crafted To Awaken Your Senses And Start Your Day Right
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary">
+                    Order Now →
+                </button>
+                <button class="btn-secondary">Explore More</button>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Item Of Coffee</p>
+                </div>
+                <div class="stat-item">
+                    <h3>20+</h3>
+                    <p>Order Running</p>
+                </div>
+                <div class="stat-item">
+                    <h3>2k+</h3>
+                    <p>Happy Customer</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="coffee-cup">
+                <div class="splash"></div>
+                <div class="coffee-beans bean-1"></div>
+                <div class="coffee-beans bean-2"></div>
+                <div class="coffee-beans bean-3"></div>
+                
+                <svg class="cup-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cup -->
+                    <ellipse cx="200" cy="340" rx="120" ry="20" fill="#e8e8e8" opacity="0.3"/>
+                    <path d="M 140 180 Q 135 250 150 320 L 250 320 Q 265 250 260 180 Z" 
+                          fill="#ffffff" stroke="#d4d4d4" stroke-width="3"/>
+                    
+                    <!-- Coffee -->
+                    <path d="M 145 190 Q 140 240 152 300 L 248 300 Q 260 240 255 190 Z" 
+                          fill="#3d2817"/>
+                    
+                    <!-- Foam/Cream -->
+                    <ellipse cx="200" cy="190" rx="57" ry="15" fill="#c9a882"/>
+                    
+                    <!-- Handle -->
+                    <path d="M 260 220 Q 300 220 310 250 Q 315 270 305 290 Q 295 300 270 295" 
+                          fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M 260 220 Q 300 220 310 250 Q 315 270 305 290 Q 295 300 270 295" 
+                          fill="none" stroke="#d4d4d4" stroke-width="8" stroke-linecap="round"/>
+                    
+                    <!-- Shine on cup -->
+                    <ellipse cx="170" cy="230" rx="15" ry="40" fill="#ffffff" opacity="0.3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="best-selling">
+        <h2>Best Selling Item</h2>
+        <p class="best-selling-description">
+            Lorem Ipsum Is Simply Dummy Text Of The Printing And Typesetting Industry. Lorem Ipsum Has Been The Industry's Standard Dummy Text Ever Since The 1500s.
+        </p>
+
+        <div class="filter-tabs">
+            <button class="filter-tab active">All</button>
+            <button class="filter-tab">Black</button>
+            <button class="filter-tab">Espresso</button>
+            <button class="filter-tab">Doppio</button>
+        </div>
+
+        <div class="coffee-grid">
+            <div class="coffee-card">
+                <div class="coffee-image-container">
+                    <svg class="coffee-image" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="150" cy="250" rx="80" ry="12" fill="#3d2817" opacity="0.3"/>
+                        <path d="M 100 120 Q 95 180 105 240 L 195 240 Q 205 180 200 120 Z" 
+                              fill="#5da9c4" stroke="#4a8ca0" stroke-width="3"/>
+                        <path d="M 105 130 Q 100 170 108 220 L 192 220 Q 200 170 195 130 Z" 
+                              fill="#8b6f47"/>
+                        <ellipse cx="150" cy="130" rx="47" ry="12" fill="#c9a882"/>
+                        <ellipse cx="150" cy="127" rx="40" ry="8" fill="#f5deb3"/>
+                        <circle cx="150" cy="125" r="20" fill="#fff" opacity="0.4"/>
+                        <path d="M 200 160 Q 235 160 243 180 Q 247 195 240 210 Q 232 218 210 215" 
+                              fill="none" stroke="#5da9c4" stroke-width="8" stroke-linecap="round"/>
+                        <circle cx="135" cy="145" r="3" fill="#6d4c2e"/>
+                        <circle cx="155" cy="148" r="2.5" fill="#6d4c2e"/>
+                        <circle cx="145" cy="155" r="2" fill="#6d4c2e"/>
+                    </svg>
+                </div>
+                <div class="coffee-info">
+                    <h3 class="coffee-name">Cappuccino</h3>
+                    <button class="order-btn">Order Now</button>
+                </div>
+            </div>
+
+            <div class="coffee-card">
+                <div class="coffee-image-container">
+                    <svg class="coffee-image" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="150" cy="250" rx="80" ry="12" fill="#3d2817" opacity="0.3"/>
+                        <path d="M 100 120 Q 95 180 105 240 L 195 240 Q 205 180 200 120 Z" 
+                              fill="#4a5568" stroke="#2d3748" stroke-width="3"/>
+                        <path d="M 105 130 Q 100 170 108 220 L 192 220 Q 200 170 195 130 Z" 
+                              fill="#3d2817"/>
+                        <ellipse cx="150" cy="130" rx="47" ry="12" fill="#5d4a3a"/>
+                        <path d="M 200 160 Q 235 160 243 180 Q 247 195 240 210 Q 232 218 210 215" 
+                              fill="none" stroke="#4a5568" stroke-width="8" stroke-linecap="round"/>
+                        <ellipse cx="135" cy="145" rx="8" ry="4" fill="#8b6f47" opacity="0.3"/>
+                    </svg>
+                </div>
+                <div class="coffee-info">
+                    <h3 class="coffee-name">Americano</h3>
+                    <button class="order-btn">Order Now</button>
+                </div>
+            </div>
+
+            <div class="coffee-card">
+                <div class="coffee-image-container">
+                    <svg class="coffee-image" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="150" cy="250" rx="80" ry="12" fill="#3d2817" opacity="0.3"/>
+                        <path d="M 100 120 Q 95 180 105 240 L 195 240 Q 205 180 200 120 Z" 
+                              fill="#f5f5f5" stroke="#d4d4d4" stroke-width="3"/>
+                        <path d="M 105 130 Q 100 170 108 220 L 192 220 Q 200 170 195 130 Z" 
+                              fill="#8b6f47"/>
+                        <ellipse cx="150" cy="130" rx="47" ry="12" fill="#6d4c2e"/>
+                        <g transform="translate(130, 100)">
+                            <path d="M 0 20 Q 5 10 10 0" fill="none" stroke="#3d2817" stroke-width="2" opacity="0.5"/>
+                            <path d="M 15 25 Q 20 15 25 5" fill="none" stroke="#3d2817" stroke-width="2" opacity="0.5"/>
+                            <path d="M 30 20 Q 35 10 40 0" fill="none" stroke="#3d2817" stroke-width="2" opacity="0.5"/>
+                        </g>
+                        <circle cx="150" cy="125" r="8" fill="#3d2817"/>
+                        <circle cx="140" cy="130" r="6" fill="#3d2817"/>
+                        <circle cx="160" cy="132" r="5" fill="#3d2817"/>
+                        <path d="M 200 160 Q 235 160 243 180 Q 247 195 240 210 Q 232 218 210 215" 
+                              fill="none" stroke="#f5f5f5" stroke-width="8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="coffee-info">
+                    <h3 class="coffee-name">Espresso</h3>
+                    <button class="order-btn">Order Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-arrows">
+            <button class="arrow-btn">←</button>
+            <button class="arrow-btn">→</button>
+        </div>
+    </section>
+</body>
+</html>
